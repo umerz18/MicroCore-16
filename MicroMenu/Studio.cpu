@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Machine [
+<!ELEMENT Machine (PunctChar*, Field*, FileChannel*, Register*, RegisterArray*, ConditionBit*, RAM*, Set*, Test*, Increment*, Shift*, Logical*, Arithmetic*, Branch*, TransferRtoR*, TransferRtoA*, TransferAtoR*, Decode*, SetCondBit*, IO*, MemoryAccess*, End, Comment*, EQU*, FetchSequence, MachineInstruction*, HighlightingInfo?, LoadingInfo?, IndexingInfo?, ProgramCounterInfo?, ModuleWindowsInfo?) >
+<!ATTLIST Machine name CDATA "unnamed">
+<!ELEMENT PunctChar EMPTY>
+<!ATTLIST PunctChar char CDATA #REQUIRED use  (symbol|token|label|comment|pseudo|illegal) #REQUIRED>
+<!ELEMENT Field (FieldValue*)>
+<!ATTLIST Field name CDATA #REQUIRED type  (required|optional|ignored) #REQUIRED numBits CDATA #REQUIRED relativity (absolute|pcRelativePreIncr|pcRelativePostIncr) #REQUIRED defaultValue CDATA #REQUIRED signed (true|false) #REQUIRED id ID #REQUIRED>
+<!ELEMENT FieldValue EMPTY>
+<!ATTLIST FieldValue name CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT FileChannel EMPTY>
+<!ATTLIST FileChannel file CDATA #REQUIRED id CDATA #REQUIRED>
+<!ELEMENT Register EMPTY>
+<!ATTLIST Register name CDATA #REQUIRED width CDATA #REQUIRED initialValue CDATA #REQUIRED readOnly (true|false) "false" id ID #REQUIRED>
+<!ELEMENT RegisterArray (Register+)>
+<!ATTLIST RegisterArray name CDATA #REQUIRED width CDATA #REQUIRED length CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT ConditionBit EMPTY>
+<!ATTLIST ConditionBit name CDATA #REQUIRED bit CDATA #REQUIRED register IDREF #REQUIRED halt (true|false) "false" id ID #REQUIRED>
+<!ELEMENT RAM EMPTY>
+<!ATTLIST RAM name CDATA #REQUIRED length CDATA #REQUIRED id ID #REQUIRED cellSize CDATA "8">
+<!ELEMENT Increment EMPTY>
+<!ATTLIST Increment name CDATA #REQUIRED register IDREF #REQUIRED overflowBit IDREF #IMPLIED delta CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Arithmetic EMPTY>
+<!ATTLIST Arithmetic name CDATA #REQUIRED type (ADD|SUBTRACT|MULTIPLY|DIVIDE) #REQUIRED source1 IDREF #REQUIRED source2 IDREF #REQUIRED destination IDREF #REQUIRED overflowBit IDREF #IMPLIED  carryBit IDREF #IMPLIED  id ID #REQUIRED>
+<!ELEMENT TransferRtoR EMPTY>
+<!ATTLIST TransferRtoR name CDATA #REQUIRED source IDREF #REQUIRED srcStartBit CDATA #REQUIRED dest IDREF #REQUIRED destStartBit CDATA #REQUIRED numBits CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT TransferRtoA EMPTY>
+<!ATTLIST TransferRtoA name CDATA #REQUIRED source IDREF #REQUIRED srcStartBit CDATA #REQUIRED dest IDREF #REQUIRED destStartBit CDATA #REQUIRED numBits CDATA #REQUIRED index IDREF #REQUIRED indexStart CDATA #IMPLIED indexNumBits CDATA #IMPLIED id ID #REQUIRED>
+<!ELEMENT TransferAtoR EMPTY>
+<!ATTLIST TransferAtoR name CDATA #REQUIRED source IDREF #REQUIRED srcStartBit CDATA #REQUIRED dest IDREF #REQUIRED destStartBit CDATA #REQUIRED numBits CDATA #REQUIRED index IDREF #REQUIRED indexStart CDATA #IMPLIED indexNumBits CDATA #IMPLIED id ID #REQUIRED>
+<!ELEMENT Shift EMPTY>
+<!ATTLIST Shift name CDATA #REQUIRED source IDREF #REQUIRED destination IDREF #REQUIRED type (logical | arithmetic | cyclic) #REQUIRED direction (right | left) #REQUIRED distance CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Branch EMPTY>
+<!ATTLIST Branch name CDATA #REQUIRED amount CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Logical EMPTY>
+<!ATTLIST Logical name CDATA #REQUIRED source1 IDREF #REQUIRED source2 IDREF #REQUIRED destination IDREF #REQUIRED type (AND | OR | NAND | NOR | XOR | NOT) #REQUIRED id ID #REQUIRED>
+<!ELEMENT Set EMPTY>
+<!ATTLIST Set name CDATA #REQUIRED register IDREF #REQUIRED start CDATA #REQUIRED numBits CDATA #REQUIRED value CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Test EMPTY >
+<!ATTLIST Test name CDATA #REQUIRED register IDREF #REQUIRED start CDATA #REQUIRED numBits CDATA #REQUIRED comparison (EQ | NE | LT | GT | LE | GE ) #REQUIRED value CDATA #REQUIRED omission CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Decode EMPTY >
+<!ATTLIST Decode name CDATA #REQUIRED ir IDREF #REQUIRED id ID #REQUIRED>
+<!ELEMENT IO EMPTY >
+<!ATTLIST IO name CDATA #REQUIRED direction (input | output) #REQUIRED type (integer | ascii | unicode) #REQUIRED buffer IDREF #REQUIRED connection CDATA #IMPLIED id ID #REQUIRED>
+<!ELEMENT MemoryAccess EMPTY >
+<!ATTLIST MemoryAccess name CDATA #REQUIRED direction (read | write ) #REQUIRED memory IDREF #REQUIRED data IDREF #REQUIRED address IDREF #REQUIRED id ID #REQUIRED>
+<!ELEMENT SetCondBit EMPTY >
+<!ATTLIST SetCondBit name CDATA #REQUIRED bit IDREF #REQUIRED value (0 | 1) #REQUIRED id ID #REQUIRED>
+<!ELEMENT End EMPTY>
+<!ATTLIST End id ID #REQUIRED>
+<!ELEMENT Comment EMPTY>
+<!ATTLIST Comment name CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Microinstruction EMPTY>
+<!ATTLIST Microinstruction microRef IDREF #REQUIRED>
+<!ELEMENT MachineInstruction (Microinstruction*)>
+<!ATTLIST MachineInstruction name CDATA #REQUIRED opcode CDATA #REQUIRED instructionFormat CDATA #REQUIRED assemblyFormat CDATA #REQUIRED instructionColors CDATA #REQUIRED assemblyColors CDATA #REQUIRED>
+<!ELEMENT FetchSequence (Microinstruction*) >
+<!ELEMENT EQU EMPTY>
+<!ATTLIST EQU name CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT HighlightingInfo (RegisterRAMPair*)>
+<!ELEMENT RegisterRAMPair EMPTY>
+<!ATTLIST RegisterRAMPair register IDREF #REQUIRED ram IDREF #REQUIRED dynamic (true|false) #REQUIRED>
+<!ELEMENT LoadingInfo EMPTY>
+<!ATTLIST LoadingInfo ram IDREF #IMPLIED startingAddress CDATA "0">
+<!ELEMENT IndexingInfo EMPTY>
+<!ATTLIST IndexingInfo indexFromRight CDATA "false">
+<!ELEMENT ProgramCounterInfo EMPTY>
+<!ATTLIST ProgramCounterInfo programCounter IDREF #REQUIRED>
+<!ELEMENT ModuleWindowsInfo ((RegisterWindowInfo | RegisterArrayWindowInfo | RAMWindowInfo)*) >
+<!ELEMENT RegisterWindowInfo EMPTY>
+<!ATTLIST RegisterWindowInfo top CDATA "50" left CDATA "50" width CDATA "300" height CDATA "150" base (Decimal|Binary|Hexadecimal|Ascii|UnsignedDec|Unicode)  "Decimal">
+<!ELEMENT RegisterArrayWindowInfo EMPTY>
+<!ATTLIST RegisterArrayWindowInfo array IDREF #REQUIRED top CDATA "50" left CDATA "50" width CDATA "300" height CDATA "150" base (Decimal|Binary|Hexadecimal|Ascii|UnsignedDec|Unicode) "Decimal">
+<!ELEMENT RAMWindowInfo EMPTY>
+<!ATTLIST RAMWindowInfo ram IDREF #REQUIRED cellSize CDATA "1" top CDATA "50" left CDATA "50" width CDATA "450" height CDATA "450" contentsbase (Decimal|Binary|Hexadecimal|Ascii|UnsignedDec|Unicode) "Decimal" addressbase (Decimal|Binary|Hexadecimal) "Decimal">
+]>
+
+<Machine name="Studio.cpu">
+  <PunctChar char="!" use="symbol" />
+  <PunctChar char="#" use="symbol" />
+  <PunctChar char="$" use="symbol" />
+  <PunctChar char="%" use="symbol" />
+  <PunctChar char="&amp;" use="symbol" />
+  <PunctChar char="^" use="symbol" />
+  <PunctChar char="_" use="symbol" />
+  <PunctChar char="`" use="symbol" />
+  <PunctChar char="*" use="symbol" />
+  <PunctChar char="?" use="symbol" />
+  <PunctChar char="@" use="symbol" />
+  <PunctChar char="~" use="symbol" />
+  <PunctChar char="+" use="symbol" />
+  <PunctChar char="-" use="symbol" />
+  <PunctChar char="(" use="token" />
+  <PunctChar char=")" use="token" />
+  <PunctChar char="," use="token" />
+  <PunctChar char="/" use="token" />
+  <PunctChar char="=" use="token" />
+  <PunctChar char="[" use="token" />
+  <PunctChar char="\" use="token" />
+  <PunctChar char="]" use="token" />
+  <PunctChar char="{" use="token" />
+  <PunctChar char="|" use="token" />
+  <PunctChar char="}" use="token" />
+  <PunctChar char="." use="pseudo" />
+  <PunctChar char=":" use="label" />
+  <PunctChar char=";" use="comment" />
+  <Field name="op" type="required" numBits="4" relativity="absolute" signed="false" defaultValue="0" id="fop" />
+  <Field name="modeop" type="required" numBits="5" relativity="absolute" signed="false" defaultValue="0" id="fmodeop" />
+  <Field name="rd" type="required" numBits="2" relativity="absolute" signed="false" defaultValue="0" id="frd">
+    <FieldValue name="R0" value="0" />
+    <FieldValue name="R1" value="1" />
+    <FieldValue name="R2" value="2" />
+    <FieldValue name="R3" value="3" />
+  </Field>
+  <Field name="rs" type="required" numBits="2" relativity="absolute" signed="false" defaultValue="0" id="frs">
+    <FieldValue name="R0" value="0" />
+    <FieldValue name="R1" value="1" />
+    <FieldValue name="R2" value="2" />
+    <FieldValue name="R3" value="3" />
+  </Field>
+  <Field name="addr" type="required" numBits="12" relativity="absolute" signed="false" defaultValue="0" id="faddr" />
+  <Field name="x4" type="ignored" numBits="4" relativity="absolute" signed="false" defaultValue="0" id="fx4" />
+  <Field name="x7" type="ignored" numBits="7" relativity="absolute" signed="false" defaultValue="0" id="fx7" />
+  <Field name="x8" type="ignored" numBits="8" relativity="absolute" signed="false" defaultValue="0" id="fx8" />
+  <Field name="x9" type="ignored" numBits="9" relativity="absolute" signed="false" defaultValue="0" id="fx9" />
+  <Field name="x10" type="ignored" numBits="10" relativity="absolute" signed="false" defaultValue="0" id="fx10" />
+  <Field name="x12" type="ignored" numBits="12" relativity="absolute" signed="false" defaultValue="0" id="fx12" />
+  <Field name="ext" type="required" numBits="8" relativity="absolute" signed="false" defaultValue="0" id="ext" />
+  <Field name="char" type="required" numBits="8" relativity="absolute" signed="false" defaultValue="0" id="char" />
+  <Field name="x6" type="ignored" numBits="6" relativity="absolute" signed="false" defaultValue="0" id="x6" />
+  <Register name="PC" width="12" initialValue="0" readOnly="false" id="PC" />
+  <Register name="IR" width="16" initialValue="0" readOnly="false" id="IR" />
+  <Register name="MAR" width="12" initialValue="0" readOnly="false" id="MAR" />
+  <Register name="MDR" width="16" initialValue="0" readOnly="false" id="MDR" />
+  <Register name="SP" width="12" initialValue="0" readOnly="false" id="SP" />
+  <Register name="A" width="16" initialValue="0" readOnly="false" id="A" />
+  <Register name="B" width="16" initialValue="0" readOnly="false" id="B" />
+  <Register name="ALU" width="16" initialValue="0" readOnly="false" id="ALU" />
+  <Register name="FLAGS" width="4" initialValue="0" readOnly="false" id="FLAGS" />
+  <RegisterArray name="R" width="16" length="4" id="G">
+    <Register name="R0" width="16" initialValue="0" readOnly="false" id="R0" />
+    <Register name="R1" width="16" initialValue="0" readOnly="false" id="R1" />
+    <Register name="R2" width="16" initialValue="0" readOnly="false" id="R2" />
+    <Register name="R3" width="16" initialValue="0" readOnly="false" id="R3" />
+  </RegisterArray>
+  <ConditionBit name="H" bit="0" register="FLAGS" halt="true" id="H" />
+  <ConditionBit name="C" bit="1" register="FLAGS" halt="false" id="C" />
+  <ConditionBit name="N" bit="2" register="FLAGS" halt="false" id="N" />
+  <ConditionBit name="Z" bit="3" register="FLAGS" halt="false" id="Z" />
+  <RAM name="Main" length="4096" cellSize="16" id="RAM" />
+  <Set name="clearA" register="A" start="0" numBits="16" value="0" id="clearA" />
+  <Test name="skip0" register="ALU" start="0" numBits="16" comparison="NE" value="0" omission="1" id="skip0" />
+  <Test name="skip2" register="FLAGS" start="2" numBits="1" comparison="EQ" value="0" omission="1" id="skip2" />
+  <Test name="skip3" register="FLAGS" start="3" numBits="1" comparison="EQ" value="0" omission="1" id="skip3" />
+  <Increment name="nextPC" register="PC" delta="1" id="nextPC" />
+  <Increment name="down" register="SP" delta="-1" id="down" />
+  <Increment name="up" register="SP" delta="1" id="up" />
+  <Logical name="doAND" type="AND" source1="A" source2="B" destination="ALU" id="doAND" />
+  <Logical name="doOR" type="OR" source1="A" source2="B" destination="ALU" id="doOR" />
+  <Logical name="doNOT" type="NOT" source1="A" source2="B" destination="ALU" id="doNOT" />
+  <Arithmetic name="doADD" type="ADD" source1="A" source2="B" destination="ALU" carryBit="C" id="doADD" />
+  <Arithmetic name="doSUBTRACT" type="SUBTRACT" source1="A" source2="B" destination="ALU" carryBit="C" id="doSUBTRACT" />
+  <Arithmetic name="doMULTIPLY" type="MULTIPLY" source1="A" source2="B" destination="ALU" id="doMULTIPLY" />
+  <Arithmetic name="doDIVIDE" type="DIVIDE" source1="A" source2="B" destination="ALU" id="doDIVIDE" />
+  <TransferRtoR name="fetchAddr" source="PC" dest="MAR" srcStartBit="0" destStartBit="0" numBits="12" id="fetchAddr" />
+  <TransferRtoR name="latch" source="MDR" dest="IR" srcStartBit="0" destStartBit="0" numBits="16" id="latch" />
+  <TransferRtoR name="direct" source="MDR" dest="MAR" srcStartBit="4" destStartBit="0" numBits="12" id="direct" />
+  <TransferRtoR name="indirect" source="B" dest="MAR" srcStartBit="4" destStartBit="0" numBits="12" id="indirect" />
+  <TransferRtoR name="jump" source="IR" dest="PC" srcStartBit="4" destStartBit="0" numBits="12" id="jump" />
+  <TransferRtoR name="stack" source="SP" dest="MAR" srcStartBit="0" destStartBit="0" numBits="12" id="stack" />
+  <TransferRtoR name="sign" source="ALU" dest="FLAGS" srcStartBit="0" destStartBit="2" numBits="1" id="sign" />
+  <TransferRtoR name="letter" source="IR" dest="A" srcStartBit="8" destStartBit="8" numBits="8" id="letter" />
+  <TransferRtoA name="ALUtoG4" source="ALU" dest="G" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="4" indexNumBits="2" id="ALUtoG4" />
+  <TransferRtoA name="MDRtoG4" source="MDR" dest="G" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="4" indexNumBits="2" id="MDRtoG4" />
+  <TransferRtoA name="MDRtoG5" source="MDR" dest="G" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="5" indexNumBits="2" id="MDRtoG5" />
+  <TransferRtoA name="BtoG4" id="BtoG4" source="B" dest="G" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="4" indexNumBits="2" />
+  <TransferRtoA name="ALUtoG8" source="ALU" dest="G" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="8" indexNumBits="2" id="ALUtoG8" />
+  <TransferRtoA name="AtoG8" source="A" dest="G" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="8" indexNumBits="2" id="AtoG8" />
+  <TransferAtoR name="GtoA4" source="G" dest="A" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="4" indexNumBits="2" id="GtoA4" />
+  <TransferAtoR name="GtoB6" source="G" dest="B" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="6" indexNumBits="2" id="GtoB6" />
+  <TransferAtoR name="GtoB7" source="G" dest="B" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="7" indexNumBits="2" id="GtoB7" />
+  <TransferAtoR name="GtoMDR4" source="G" dest="MDR" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="4" indexNumBits="2" id="GtoMDR4" />
+  <TransferAtoR name="GtoMDR5" source="G" dest="MDR" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="5" indexNumBits="2" id="GtoMDR5" />
+  <TransferAtoR name="GtoA8" source="G" dest="A" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="8" indexNumBits="2" id="GtoA8" />
+  <TransferAtoR name="GtoB10" source="G" dest="B" srcStartBit="0" destStartBit="0" numBits="16" index="IR" indexStart="10" indexNumBits="2" id="GtoB10" />
+  <Decode name="decodeIR" ir="IR" id="decodeIR" />
+  <SetCondBit name="H1" bit="H" value="1" id="H1" />
+  <SetCondBit name="Z0" bit="Z" value="0" id="Z0" />
+  <SetCondBit name="Z1" bit="Z" value="1" id="Z1" />
+  <SetCondBit name="C0" bit="C" value="0" id="C0" />
+  <IO name="printA" direction="output" type="integer" buffer="A" connection="[Console]" id="printA" />
+  <IO name="readA" direction="input" type="integer" buffer="A" connection="[Console]" id="readA" />
+  <IO name="printChar" direction="output" type="ascii" buffer="A" connection="[Console]" id="printChar" />
+  <MemoryAccess name="readRAM" direction="read" memory="RAM" data="MDR" address="MAR" id="readRAM" />
+  <MemoryAccess name="writeRAM" direction="write" memory="RAM" data="MDR" address="MAR" id="writeRAM" />
+  <End id="end" />
+  <FetchSequence>
+    <Microinstruction microRef="fetchAddr" />
+    <Microinstruction microRef="readRAM" />
+    <Microinstruction microRef="latch" />
+    <Microinstruction microRef="nextPC" />
+    <Microinstruction microRef="decodeIR" />
+  </FetchSequence>
+  <MachineInstruction name="MOV" opcode="1" instructionFormat="op rd rs x8" assemblyFormat="op rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoB6" />
+    <Microinstruction microRef="BtoG4" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="LOAD" opcode="4" instructionFormat="modeop rd x9 x4 addr" assemblyFormat="modeop rd addr" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed #efdf87" assemblyColors="#90c7ed #efad80 #efdf87">
+    <Microinstruction microRef="fetchAddr" />
+    <Microinstruction microRef="readRAM" />
+    <Microinstruction microRef="nextPC" />
+    <Microinstruction microRef="direct" />
+    <Microinstruction microRef="readRAM" />
+    <Microinstruction microRef="MDRtoG5" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="LDI" opcode="5" instructionFormat="modeop rd rs x7" assemblyFormat="modeop rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoB7" />
+    <Microinstruction microRef="indirect" />
+    <Microinstruction microRef="readRAM" />
+    <Microinstruction microRef="MDRtoG5" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="STORE" opcode="6" instructionFormat="modeop rd x9 x4 addr" assemblyFormat="modeop rd addr" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed #efdf87" assemblyColors="#90c7ed #efad80 #efdf87">
+    <Microinstruction microRef="fetchAddr" />
+    <Microinstruction microRef="readRAM" />
+    <Microinstruction microRef="nextPC" />
+    <Microinstruction microRef="direct" />
+    <Microinstruction microRef="GtoMDR5" />
+    <Microinstruction microRef="writeRAM" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="STI" opcode="7" instructionFormat="modeop rd rs x7" assemblyFormat="modeop rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoB7" />
+    <Microinstruction microRef="indirect" />
+    <Microinstruction microRef="GtoMDR5" />
+    <Microinstruction microRef="writeRAM" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="ADD" opcode="4" instructionFormat="op rd rs x8" assemblyFormat="op rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoA4" />
+    <Microinstruction microRef="GtoB6" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doADD" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="ALUtoG4" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="SUB" opcode="5" instructionFormat="op rd rs x8" assemblyFormat="op rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoA4" />
+    <Microinstruction microRef="GtoB6" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doSUBTRACT" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="ALUtoG4" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="AND" opcode="6" instructionFormat="op rd rs x8" assemblyFormat="op rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoA4" />
+    <Microinstruction microRef="GtoB6" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doAND" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="ALUtoG4" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="OR" opcode="7" instructionFormat="op rd rs x8" assemblyFormat="op rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoA4" />
+    <Microinstruction microRef="GtoB6" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doOR" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="ALUtoG4" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="NOT" opcode="8" instructionFormat="op rd x10" assemblyFormat="op rd" instructionColors="#90c7ed #efad80 #93d6ad" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="GtoA4" />
+    <Microinstruction microRef="GtoB6" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doNOT" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="ALUtoG4" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="CMP" opcode="9" instructionFormat="op rd rs x8" assemblyFormat="op rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoA4" />
+    <Microinstruction microRef="GtoB6" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doSUBTRACT" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="JMP" opcode="a" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="#90c7ed #efad80" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="jump" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="JZ" opcode="b" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="#90c7ed #efad80" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="skip3" />
+    <Microinstruction microRef="jump" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="JN" opcode="c" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="#90c7ed #efad80" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="skip2" />
+    <Microinstruction microRef="jump" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="PUSH" opcode="d" instructionFormat="op rd x10" assemblyFormat="op rd" instructionColors="#90c7ed #efad80 #93d6ad" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="down" />
+    <Microinstruction microRef="stack" />
+    <Microinstruction microRef="GtoMDR4" />
+    <Microinstruction microRef="writeRAM" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="POP" opcode="e" instructionFormat="op rd x10" assemblyFormat="op rd" instructionColors="#90c7ed #efad80 #93d6ad" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="stack" />
+    <Microinstruction microRef="readRAM" />
+    <Microinstruction microRef="MDRtoG4" />
+    <Microinstruction microRef="up" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="HALT" opcode="f" instructionFormat="op x12" assemblyFormat="op" instructionColors="#90c7ed #efad80" assemblyColors="#90c7ed">
+    <Microinstruction microRef="H1" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="OUT" opcode="0" instructionFormat="ext rd x6" assemblyFormat="ext rd" instructionColors="#90c7ed #efad80 #93d6ad" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="GtoA8" />
+    <Microinstruction microRef="printA" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="IN" opcode="1" instructionFormat="ext rd x6" assemblyFormat="ext rd" instructionColors="#90c7ed #efad80 #93d6ad" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="readA" />
+    <Microinstruction microRef="AtoG8" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="PUTC" opcode="2" instructionFormat="ext char" assemblyFormat="ext char" instructionColors="#90c7ed #efad80" assemblyColors="#90c7ed #efad80">
+    <Microinstruction microRef="clearA" />
+    <Microinstruction microRef="letter" />
+    <Microinstruction microRef="printChar" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="MUL" opcode="3" instructionFormat="ext rd rs x4" assemblyFormat="ext rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoA8" />
+    <Microinstruction microRef="GtoB10" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doMULTIPLY" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="ALUtoG8" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <MachineInstruction name="DIV" opcode="4" instructionFormat="ext rd rs x4" assemblyFormat="ext rd rs" instructionColors="#90c7ed #efad80 #93d6ad #ccb4ed" assemblyColors="#90c7ed #efad80 #93d6ad">
+    <Microinstruction microRef="GtoA8" />
+    <Microinstruction microRef="GtoB10" />
+    <Microinstruction microRef="C0" />
+    <Microinstruction microRef="doDIVIDE" />
+    <Microinstruction microRef="sign" />
+    <Microinstruction microRef="Z0" />
+    <Microinstruction microRef="skip0" />
+    <Microinstruction microRef="Z1" />
+    <Microinstruction microRef="ALUtoG8" />
+    <Microinstruction microRef="end" />
+  </MachineInstruction>
+  <HighlightingInfo>
+    <RegisterRAMPair register="PC" ram="RAM" dynamic="false" />
+  </HighlightingInfo>
+  <LoadingInfo ram="RAM" startingAddress="0" />
+  <IndexingInfo indexFromRight="false" />
+  <ProgramCounterInfo programCounter="PC" />
+</Machine>

@@ -1,0 +1,10 @@
+LOAD R0 ptr
+LOAD R1 val
+STI R1 R0
+LDI R2 R0
+OUT R2
+LOAD R3 200
+OUT R3
+HALT
+ptr: .data 1 200
+val: .data 1 75

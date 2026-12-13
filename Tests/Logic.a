@@ -1,0 +1,12 @@
+LOAD R0 six
+LOAD R1 three
+MOV R2 R0
+AND R2 R1
+OUT R2
+OR R0 R1
+OUT R0
+NOT R0
+OUT R0
+HALT
+six: .data 1 6
+three: .data 1 3

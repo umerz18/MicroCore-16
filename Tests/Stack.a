@@ -1,0 +1,11 @@
+LOAD R0 ten
+LOAD R1 twenty
+PUSH R0
+PUSH R1
+POP R2
+POP R3
+OUT R2
+OUT R3
+HALT
+ten: .data 1 10
+twenty: .data 1 20

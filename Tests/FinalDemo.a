@@ -1,0 +1,29 @@
+; Sum 5 + 4 + 3 + 2 + 1. Show the running total.
+LOAD R0 count
+LOAD R1 one
+LOAD R2 zero
+again: ADD R2 R0
+OUT R2
+SUB R0 R1
+JZ done
+JMP again
+; Save sum and counter, recover in reverse order.
+done: PUSH R2
+PUSH R0
+POP R1
+POP R3
+; Write through a pointer, clear R2 and read it back.
+LOAD R0 pointer
+STI R3 R0
+MOV R2 R1
+LDI R2 R0
+CMP R2 R3
+JZ good
+OUT R1
+HALT
+good: OUT R2
+HALT
+count: .data 1 5
+one: .data 1 1
+zero: .data 1 0
+pointer: .data 1 200

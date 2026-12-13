@@ -1,0 +1,10 @@
+LOAD R0 mask
+LOAD R1 one
+ADD R0 R1
+JZ ok
+OUT R1
+HALT
+ok: OUT R0
+HALT
+mask: .data 1 -1
+one: .data 1 1

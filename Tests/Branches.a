@@ -1,0 +1,19 @@
+LOAD R0 small
+LOAD R1 big
+CMP R0 R1
+JZ fail
+JN negative
+JMP fail
+negative: OUT R0
+CMP R1 R0
+JN fail
+CMP R1 R1
+JZ equal
+fail: LOAD R2 bad
+OUT R2
+HALT
+equal: OUT R1
+HALT
+small: .data 1 2
+big: .data 1 9
+bad: .data 1 -99

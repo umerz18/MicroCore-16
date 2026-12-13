@@ -1,0 +1,93 @@
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 5
+Factorial n (0-7) > 6
+Result  =  720
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 3
+First integer > 5
+Second integer > 6
+Result  =  30
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 4
+First integer > 8
+Second integer > 0
+Cannot divide by zero
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 6
+Fibonacci n (0-23) > 10
+Result  =  55
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 1
+First integer > 2
+Second integer > 3
+Result  =  5
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 2
+First integer > 4
+Second integer > 9
+Result  =  -5
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 4
+First integer > 17
+Second integer > 5
+Result  =  3
+--------------------------------------
+  MICROCORE-16    /    CALCULATOR
+--------------------------------------
+  1  Add            2  Subtract
+  3  Multiply       4  Divide
+  5  Factorial      6  Fibonacci
+  7  Exit
+--------------------------------------
+Choice (1-7) > 7
+Session complete
+Execution halted.

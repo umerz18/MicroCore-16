@@ -1,0 +1,12 @@
+; Enter 12, then 5. Watch R0, R1, SP and RAM[1000].
+IN R0
+PUSH R0
+IN R1
+POP R0
+MUL R0 R1
+LOAD R2 pointer
+STI R0 R2
+LDI R3 R2
+OUT R3
+HALT
+pointer: .data 1 1000

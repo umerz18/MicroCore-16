@@ -1,0 +1,616 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project source="5.1.0" version="1.0">
+  <lib name="0" desc="#Wiring" />
+  <lib name="1" desc="#Gates" />
+  <lib name="2" desc="#Plexers" />
+  <lib name="3" desc="#Arithmetic" />
+  <lib name="4" desc="#Memory" />
+  <lib name="5" desc="#I/O" />
+  <lib name="6" desc="#Base" />
+  <main name="ALU" />
+ <mappings>
+  <tool lib="6" name="Poke Tool" map="Button2" />
+  <tool lib="6" name="Menu Tool" map="Button3" />
+  <tool lib="6" name="Menu Tool" map="Ctrl Button1" />
+ </mappings>
+
+ <toolbar>
+  <tool lib="6" name="Poke Tool" />
+  <tool lib="6" name="Edit Tool" />
+  <tool lib="6" name="Wiring Tool" />
+  <tool lib="6" name="Text Tool"/>
+  <tool lib="6" name="Image"/>
+  <sep />
+  <tool lib="0" name="Pin">
+   <a name="tristate" val="false" />
+  </tool>
+  <tool lib="0" name="Pin">
+   <a name="facing" val="west" />
+   <a name="output" val="true" />
+  </tool>
+  <sep />
+  <tool lib="1" name="NOT Gate" />
+  <tool lib="1" name="AND Gate" />
+  <tool lib="1" name="OR Gate" />
+  <tool lib="1" name="XOR Gate" />
+  <tool lib="1" name="NAND Gate" />
+  <tool lib="1" name="NOR Gate" />
+  <sep />
+  <tool lib="4" name="D Flip-Flop" />
+  <tool lib="4" name="Register" />
+ </toolbar>
+
+  <circuit name="ALU">
+    <comp lib="6" name="Text" loc="(135,35)">
+      <a name="text" val="MicroCore-16" />
+      <a name="font" val="SansSerif bold 24" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="6" name="Text" loc="(455,35)">
+      <a name="text" val="16-bit register datapath" />
+      <a name="font" val="SansSerif bold 20" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="6" name="Text" loc="(915,35)">
+      <a name="text" val="Arithmetic &amp; logic unit" />
+      <a name="font" val="SansSerif bold 20" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="6" name="Text" loc="(145,80)">
+      <a name="text" val="01   OPERANDS" />
+      <a name="font" val="SansSerif bold 16" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="6" name="Text" loc="(440,80)">
+      <a name="text" val="02   OPERATIONS" />
+      <a name="font" val="SansSerif bold 16" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="6" name="Text" loc="(665,80)">
+      <a name="text" val="03   SELECT" />
+      <a name="font" val="SansSerif bold 16" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="6" name="Text" loc="(945,80)">
+      <a name="text" val="04   RESULT" />
+      <a name="font" val="SansSerif bold 16" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="0" name="Pin" loc="(100,140)">
+      <a name="label" val="A" />
+      <a name="width" val="16" />
+      <a name="initial" val="0x6" />
+      <a name="radix" val="16" />
+    </comp>
+    <wire from="(100,140)" to="(180,140)" />
+    <comp lib="4" name="Register" loc="(210,140)">
+      <a name="width" val="16" />
+      <a name="appearance" val="classic" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(180,150)">
+      <a name="width" val="1" />
+      <a name="value" val="0x1" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(190,160)" to="(190,180)" />
+    <comp lib="0" name="Tunnel" loc="(190,180)">
+      <a name="width" val="1" />
+      <a name="label" val="LD" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(200,160)" to="(200,180)" />
+    <comp lib="0" name="Tunnel" loc="(200,180)">
+      <a name="width" val="1" />
+      <a name="label" val="CLR" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="6" name="Text" loc="(195,110)">
+      <a name="text" val="R0" />
+      <a name="font" val="SansSerif bold 14" />
+      <a name="color" val="#143555" />
+    </comp>
+    <wire from="(210,140)" to="(310,140)" />
+    <comp lib="0" name="Pin" loc="(100,250)">
+      <a name="label" val="B" />
+      <a name="width" val="16" />
+      <a name="initial" val="0x3" />
+      <a name="radix" val="16" />
+    </comp>
+    <wire from="(100,250)" to="(180,250)" />
+    <comp lib="4" name="Register" loc="(210,250)">
+      <a name="width" val="16" />
+      <a name="appearance" val="classic" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(180,260)">
+      <a name="width" val="1" />
+      <a name="value" val="0x1" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(190,270)" to="(190,290)" />
+    <comp lib="0" name="Tunnel" loc="(190,290)">
+      <a name="width" val="1" />
+      <a name="label" val="LD" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(200,270)" to="(200,290)" />
+    <comp lib="0" name="Tunnel" loc="(200,290)">
+      <a name="width" val="1" />
+      <a name="label" val="CLR" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="6" name="Text" loc="(195,220)">
+      <a name="text" val="R1" />
+      <a name="font" val="SansSerif bold 14" />
+      <a name="color" val="#143555" />
+    </comp>
+    <wire from="(210,250)" to="(350,250)" />
+    <comp lib="0" name="Pin" loc="(120,360)">
+      <a name="label" val="LOAD" />
+      <a name="width" val="1" />
+      <a name="initial" val="0x0" />
+      <a name="radix" val="2" />
+    </comp>
+    <wire from="(120,360)" to="(180,360)" />
+    <comp lib="0" name="Tunnel" loc="(180,360)">
+      <a name="width" val="1" />
+      <a name="label" val="LD" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="0" name="Pin" loc="(120,420)">
+      <a name="label" val="SAVE" />
+      <a name="width" val="1" />
+      <a name="initial" val="0x0" />
+      <a name="radix" val="2" />
+    </comp>
+    <wire from="(120,420)" to="(180,420)" />
+    <comp lib="0" name="Tunnel" loc="(180,420)">
+      <a name="width" val="1" />
+      <a name="label" val="WR" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="0" name="Pin" loc="(120,480)">
+      <a name="label" val="RESET" />
+      <a name="width" val="1" />
+      <a name="initial" val="0x0" />
+      <a name="radix" val="2" />
+    </comp>
+    <wire from="(120,480)" to="(180,480)" />
+    <comp lib="0" name="Tunnel" loc="(180,480)">
+      <a name="width" val="1" />
+      <a name="label" val="CLR" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="6" name="Text" loc="(710,150)">
+      <a name="text" val="ADD detector" />
+      <a name="font" val="SansSerif bold 13" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="6" name="Text" loc="(150,540)">
+      <a name="text" val="Pulse LOAD to latch A and B" />
+      <a name="font" val="SansSerif bold 13" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="6" name="Text" loc="(150,570)">
+      <a name="text" val="Pulse SAVE to keep the result" />
+      <a name="font" val="SansSerif bold 13" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="6" name="Text" loc="(150,600)">
+      <a name="text" val="RESET clears all registers" />
+      <a name="font" val="SansSerif bold 13" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="6" name="Text" loc="(150,640)">
+      <a name="text" val="Pulse = 0 to 1, then back to 0" />
+      <a name="font" val="SansSerif bold 13" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="6" name="Text" loc="(390,105)">
+      <a name="text" val="0  ADD" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="3" name="Adder" loc="(460,140)">
+      <a name="width" val="16" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(440,120)">
+      <a name="width" val="1" />
+      <a name="value" val="0x0" />
+      <a name="facing" val="south" />
+    </comp>
+    <wire from="(440,160)" to="(440,170)" />
+    <wire from="(440,170)" to="(480,170)" />
+    <comp lib="0" name="Tunnel" loc="(480,170)">
+      <a name="width" val="1" />
+      <a name="label" val="CADD" />
+      <a name="facing" val="west" />
+    </comp>
+    <wire from="(310,130)" to="(420,130)" />
+    <wire from="(350,150)" to="(420,150)" />
+    <wire from="(460,140)" to="(580,140)" />
+    <wire from="(580,140)" to="(580,340)" />
+    <wire from="(580,340)" to="(640,340)" />
+    <comp lib="6" name="Text" loc="(390,175)">
+      <a name="text" val="1  SUB" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="3" name="Subtractor" loc="(460,210)">
+      <a name="width" val="16" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(440,190)">
+      <a name="width" val="1" />
+      <a name="value" val="0x0" />
+      <a name="facing" val="south" />
+    </comp>
+    <wire from="(310,200)" to="(420,200)" />
+    <wire from="(350,220)" to="(420,220)" />
+    <wire from="(460,210)" to="(550,210)" />
+    <wire from="(550,210)" to="(550,350)" />
+    <wire from="(550,350)" to="(640,350)" />
+    <comp lib="6" name="Text" loc="(390,245)">
+      <a name="text" val="2  AND" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="1" name="AND Gate" loc="(460,280)">
+      <a name="inputs" val="2" />
+      <a name="width" val="16" />
+      <a name="size" val="50" />
+    </comp>
+    <wire from="(310,260)" to="(410,260)" />
+    <wire from="(350,300)" to="(410,300)" />
+    <wire from="(460,280)" to="(520,280)" />
+    <wire from="(520,280)" to="(520,360)" />
+    <wire from="(520,360)" to="(640,360)" />
+    <comp lib="6" name="Text" loc="(390,315)">
+      <a name="text" val="3  OR" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="1" name="OR Gate" loc="(460,350)">
+      <a name="inputs" val="2" />
+      <a name="width" val="16" />
+      <a name="size" val="50" />
+    </comp>
+    <wire from="(310,330)" to="(410,330)" />
+    <wire from="(350,370)" to="(410,370)" />
+    <wire from="(460,350)" to="(490,350)" />
+    <wire from="(490,350)" to="(490,370)" />
+    <wire from="(490,370)" to="(640,370)" />
+    <comp lib="6" name="Text" loc="(382,385)">
+      <a name="text" val="4  XOR" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="1" name="XOR Gate" loc="(460,420)">
+      <a name="inputs" val="2" />
+      <a name="width" val="16" />
+      <a name="size" val="50" />
+    </comp>
+    <wire from="(310,400)" to="(400,400)" />
+    <wire from="(350,440)" to="(400,440)" />
+    <wire from="(460,420)" to="(490,420)" />
+    <wire from="(490,420)" to="(490,380)" />
+    <wire from="(490,380)" to="(640,380)" />
+    <comp lib="6" name="Text" loc="(382,455)">
+      <a name="text" val="5  NOT A" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="1" name="NOT Gate" loc="(460,490)">
+      <a name="width" val="16" />
+      <a name="size" val="30" />
+    </comp>
+    <wire from="(310,490)" to="(430,490)" />
+    <wire from="(460,490)" to="(520,490)" />
+    <wire from="(520,490)" to="(520,390)" />
+    <wire from="(520,390)" to="(640,390)" />
+    <comp lib="6" name="Text" loc="(390,525)">
+      <a name="text" val="6  MUL" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="3" name="Multiplier" loc="(460,560)">
+      <a name="width" val="16" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(440,540)">
+      <a name="width" val="16" />
+      <a name="value" val="0x0" />
+      <a name="facing" val="south" />
+    </comp>
+    <wire from="(310,550)" to="(420,550)" />
+    <wire from="(350,570)" to="(420,570)" />
+    <wire from="(460,560)" to="(550,560)" />
+    <wire from="(550,560)" to="(550,400)" />
+    <wire from="(550,400)" to="(640,400)" />
+    <comp lib="6" name="Text" loc="(390,595)">
+      <a name="text" val="7  PASS B" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <wire from="(350,630)" to="(460,630)" />
+    <wire from="(460,630)" to="(580,630)" />
+    <wire from="(580,630)" to="(580,410)" />
+    <wire from="(580,410)" to="(640,410)" />
+    <wire from="(310,130)" to="(310,140)" />
+    <wire from="(310,140)" to="(310,200)" />
+    <wire from="(310,200)" to="(310,260)" />
+    <wire from="(310,260)" to="(310,330)" />
+    <wire from="(310,330)" to="(310,400)" />
+    <wire from="(310,400)" to="(310,490)" />
+    <wire from="(310,490)" to="(310,550)" />
+    <wire from="(350,150)" to="(350,220)" />
+    <wire from="(350,220)" to="(350,250)" />
+    <wire from="(350,250)" to="(350,300)" />
+    <wire from="(350,300)" to="(350,370)" />
+    <wire from="(350,370)" to="(350,440)" />
+    <wire from="(350,440)" to="(350,570)" />
+    <wire from="(350,570)" to="(350,630)" />
+    <comp lib="2" name="Multiplexer" loc="(680,380)">
+      <a name="width" val="16" />
+      <a name="select" val="3" />
+      <a name="enable" val="false" />
+      <a name="size" val="40" />
+    </comp>
+    <wire from="(680,380)" to="(750,380)" />
+    <comp lib="0" name="Tunnel" loc="(750,380)">
+      <a name="width" val="16" />
+      <a name="label" val="Y" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="0" name="Pin" loc="(660,510)">
+      <a name="label" val="OP" />
+      <a name="width" val="3" />
+      <a name="initial" val="0x0" />
+      <a name="radix" val="16" />
+    </comp>
+    <wire from="(660,510)" to="(660,480)" />
+    <wire from="(660,480)" to="(660,420)" />
+    <comp lib="6" name="Text" loc="(670,555)">
+      <a name="text" val="OP   /   0 to 7" />
+      <a name="font" val="SansSerif bold 14" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="6" name="Text" loc="(670,600)">
+      <a name="text" val="6   MUL keeps" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="6" name="Text" loc="(670,620)">
+      <a name="text" val="the low 16 bits" />
+      <a name="font" val="SansSerif bold 12" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="5" name="Hex Digit Display" loc="(850,180)">
+      <a name="DecimalPoint" val="false" />
+      <a name="color" val="#00e6c3" />
+      <a name="offcolor" val="#294352" />
+      <a name="bg" val="#112637" />
+    </comp>
+    <comp lib="5" name="Hex Digit Display" loc="(910,180)">
+      <a name="DecimalPoint" val="false" />
+      <a name="color" val="#00e6c3" />
+      <a name="offcolor" val="#294352" />
+      <a name="bg" val="#112637" />
+    </comp>
+    <comp lib="5" name="Hex Digit Display" loc="(970,180)">
+      <a name="DecimalPoint" val="false" />
+      <a name="color" val="#00e6c3" />
+      <a name="offcolor" val="#294352" />
+      <a name="bg" val="#112637" />
+    </comp>
+    <comp lib="5" name="Hex Digit Display" loc="(1030,180)">
+      <a name="DecimalPoint" val="false" />
+      <a name="color" val="#00e6c3" />
+      <a name="offcolor" val="#294352" />
+      <a name="bg" val="#112637" />
+    </comp>
+    <comp lib="0" name="Splitter" loc="(940,260)">
+      <a name="facing" val="north" />
+      <a name="incoming" val="16" />
+      <a name="fanout" val="4" />
+      <a name="appear" val="center" />
+      <a name="bit0" val="0" />
+      <a name="bit1" val="0" />
+      <a name="bit2" val="0" />
+      <a name="bit3" val="0" />
+      <a name="bit4" val="1" />
+      <a name="bit5" val="1" />
+      <a name="bit6" val="1" />
+      <a name="bit7" val="1" />
+      <a name="bit8" val="2" />
+      <a name="bit9" val="2" />
+      <a name="bit10" val="2" />
+      <a name="bit11" val="2" />
+      <a name="bit12" val="3" />
+      <a name="bit13" val="3" />
+      <a name="bit14" val="3" />
+      <a name="bit15" val="3" />
+    </comp>
+    <wire from="(850,180)" to="(850,210)" />
+    <wire from="(850,210)" to="(920,210)" />
+    <wire from="(920,210)" to="(920,240)" />
+    <wire from="(910,180)" to="(910,230)" />
+    <wire from="(910,230)" to="(930,230)" />
+    <wire from="(930,230)" to="(930,240)" />
+    <wire from="(970,180)" to="(970,220)" />
+    <wire from="(970,220)" to="(940,220)" />
+    <wire from="(940,220)" to="(940,240)" />
+    <wire from="(1030,180)" to="(1030,200)" />
+    <wire from="(1030,200)" to="(950,200)" />
+    <wire from="(950,200)" to="(950,240)" />
+    <wire from="(940,260)" to="(940,300)" />
+    <wire from="(890,300)" to="(940,300)" />
+    <comp lib="0" name="Tunnel" loc="(890,300)">
+      <a name="width" val="16" />
+      <a name="label" val="Y" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(940,300)" to="(990,300)" />
+    <comp lib="0" name="Pin" loc="(990,300)">
+      <a name="label" val="LIVE" />
+      <a name="width" val="16" />
+      <a name="type" val="output" />
+      <a name="facing" val="west" />
+      <a name="radix" val="16" />
+    </comp>
+    <comp lib="6" name="Text" loc="(950,350)">
+      <a name="text" val="STATUS" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="color" val="#00796b" />
+    </comp>
+    <comp lib="3" name="Comparator" loc="(930,410)">
+      <a name="width" val="16" />
+      <a name="mode" val="twosComplement" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(840,390)">
+      <a name="width" val="16" />
+      <a name="label" val="Y" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(840,390)" to="(860,390)" />
+    <wire from="(860,390)" to="(860,400)" />
+    <wire from="(860,400)" to="(890,400)" />
+    <comp lib="0" name="Constant" loc="(890,420)">
+      <a name="width" val="16" />
+      <a name="value" val="0x0" />
+      <a name="facing" val="east" />
+    </comp>
+    <comp lib="1" name="AND Gate" loc="(930,510)">
+      <a name="inputs" val="2" />
+      <a name="size" val="30" />
+    </comp>
+    <wire from="(900,500)" to="(880,500)" />
+    <wire from="(880,500)" to="(880,480)" />
+    <wire from="(880,480)" to="(860,480)" />
+    <comp lib="0" name="Tunnel" loc="(860,480)">
+      <a name="width" val="1" />
+      <a name="label" val="CADD" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(900,520)" to="(880,520)" />
+    <wire from="(880,520)" to="(880,530)" />
+    <wire from="(880,530)" to="(860,530)" />
+    <comp lib="0" name="Tunnel" loc="(860,530)">
+      <a name="width" val="1" />
+      <a name="label" val="ISADD" />
+      <a name="facing" val="east" />
+    </comp>
+    <comp lib="3" name="Comparator" loc="(740,230)">
+      <a name="width" val="3" />
+    </comp>
+    <wire from="(700,220)" to="(680,220)" />
+    <wire from="(680,220)" to="(680,200)" />
+    <comp lib="0" name="Tunnel" loc="(680,200)">
+      <a name="width" val="3" />
+      <a name="label" val="SEL" />
+      <a name="facing" val="east" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(700,240)">
+      <a name="width" val="3" />
+      <a name="value" val="0x0" />
+      <a name="facing" val="east" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(740,230)">
+      <a name="width" val="1" />
+      <a name="label" val="ISADD" />
+      <a name="facing" val="west" />
+    </comp>
+    <wire from="(660,480)" to="(700,480)" />
+    <comp lib="0" name="Tunnel" loc="(700,480)">
+      <a name="width" val="3" />
+      <a name="label" val="SEL" />
+      <a name="facing" val="west" />
+    </comp>
+    <wire from="(930,410)" to="(960,410)" />
+    <wire from="(960,410)" to="(960,390)" />
+    <wire from="(960,390)" to="(990,390)" />
+    <wire from="(990,390)" to="(1030,390)" />
+    <comp lib="5" name="LED" loc="(990,390)">
+      <a name="color" val="#00b878" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="0" name="Pin" loc="(1030,390)">
+      <a name="label" val="Z" />
+      <a name="width" val="1" />
+      <a name="type" val="output" />
+      <a name="facing" val="west" />
+      <a name="radix" val="2" />
+    </comp>
+    <wire from="(930,420)" to="(960,420)" />
+    <wire from="(960,420)" to="(960,450)" />
+    <wire from="(960,450)" to="(990,450)" />
+    <wire from="(990,450)" to="(1030,450)" />
+    <comp lib="5" name="LED" loc="(990,450)">
+      <a name="color" val="#ee7137" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="0" name="Pin" loc="(1030,450)">
+      <a name="label" val="N" />
+      <a name="width" val="1" />
+      <a name="type" val="output" />
+      <a name="facing" val="west" />
+      <a name="radix" val="2" />
+    </comp>
+    <wire from="(930,510)" to="(960,510)" />
+    <wire from="(960,510)" to="(990,510)" />
+    <wire from="(990,510)" to="(1030,510)" />
+    <comp lib="5" name="LED" loc="(990,510)">
+      <a name="color" val="#208bf5" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="0" name="Pin" loc="(1030,510)">
+      <a name="label" val="C" />
+      <a name="width" val="1" />
+      <a name="type" val="output" />
+      <a name="facing" val="west" />
+      <a name="radix" val="2" />
+    </comp>
+    <comp lib="6" name="Text" loc="(950,555)">
+      <a name="text" val="C = carry on ADD only" />
+      <a name="font" val="SansSerif bold 13" />
+      <a name="color" val="#143555" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(860,610)">
+      <a name="width" val="16" />
+      <a name="label" val="Y" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(860,610)" to="(900,610)" />
+    <comp lib="4" name="Register" loc="(930,610)">
+      <a name="width" val="16" />
+      <a name="appearance" val="classic" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(900,620)">
+      <a name="width" val="1" />
+      <a name="value" val="0x1" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(910,630)" to="(910,650)" />
+    <comp lib="0" name="Tunnel" loc="(910,650)">
+      <a name="width" val="1" />
+      <a name="label" val="WR" />
+      <a name="facing" val="east" />
+    </comp>
+    <wire from="(920,630)" to="(920,650)" />
+    <comp lib="0" name="Tunnel" loc="(920,650)">
+      <a name="width" val="1" />
+      <a name="label" val="CLR" />
+      <a name="facing" val="west" />
+    </comp>
+    <wire from="(930,610)" to="(990,610)" />
+    <comp lib="0" name="Pin" loc="(990,610)">
+      <a name="label" val="SAVED" />
+      <a name="width" val="16" />
+      <a name="type" val="output" />
+      <a name="facing" val="west" />
+      <a name="radix" val="16" />
+    </comp>
+    <comp lib="6" name="Text" loc="(935,580)">
+      <a name="text" val="Result register" />
+      <a name="font" val="SansSerif bold 13" />
+      <a name="color" val="#00796b" />
+    </comp>
+  </circuit>
+</project>
